@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>くもの連携練習</title>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding: 40px;">
+  <h1>くもの連携練習</h1>
+  <p>チャッピーとクロードコードの練習ページです。</p>
+
+  <button onclick="showMessage()">
+    ここを押してね
+  </button>
+
+  <p id="message"></p>
+
+  <script>
+    function showMessage() {
+      document.getElementById("message").textContent =
+        "成功！ボタンが動きました！";
+    }
+  </script>
+</body>
+</html>
