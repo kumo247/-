@@ -156,3 +156,39 @@ color:#baa6d4;
 
 <footer>✧ 星夜のおみくじ ✧</footer>
 </main>
+  <script>
+(function(){
+const el=id=>document.getElementById(id);
+
+el("date").textContent=new Date().toLocaleDateString("ja-JP");
+
+const data=[
+["大吉","願いが叶うチャンス。",5,5,5,"金色"],
+["中吉","素敵な出会いがありそう。",5,4,3,"紫色"],
+["吉","努力が実を結ぶ日。",3,5,4,"水色"],
+["小吉","焦らず自分のペースで。",4,3,3,"白色"]
+];
+
+let last=-1;
+window.fortune=function(){
+let n;
+do{
+n=Math.floor(Math.random()*4);
+}while(n===last);
+last=n;
+const f=data[n];
+const stars=v=>"★".repeat(v)+"☆".repeat(5-v);
+el("intro").hidden=true;
+el("result").hidden=false;
+el("luck").textContent=f[0];
+el("message").textContent=f[1];
+el("love").textContent=stars(f[2]);
+el("work").textContent=stars(f[3]);
+el("money").textContent=stars(f[4]);
+el("color").textContent="ラッキーカラー："+f[5];
+el("draw").textContent="もう一回占う";
+};
+})();
+</script>
+</body>
+</html>
